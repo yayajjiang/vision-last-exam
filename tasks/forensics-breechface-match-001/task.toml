@@ -4,7 +4,7 @@ artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
 [task]
 name = "vle/forensics-breechface-match-001"
 version = "0.1.0"
-description = "Match 10 rotated confocal microscopy scans of fired 9mm cartridge case breech faces from consecutively manufactured pistol slides to their source reference slides"
+description = "Match 10 rotated, partially occluded raw unleveled 16-bit confocal microscopy scans of fired 9mm cartridge case breech faces from consecutively manufactured pistol slides to their source reference slides"
 keywords = ["vle", "real", "D12", "forensics", "ballistics", "confocal-microscopy"]
 
 [metadata]
@@ -18,7 +18,7 @@ source_license = "CC-BY-4.0"
 face_policy = "strict_zero_face"
 audio_removed = true
 image_count = 20
-image_resolution = "600x600"
+image_resolution = "660x660"
 reward_rule = "Exact 10-to-10 bijection mapping Q01..Q10 to R01..R10 matching all 10 source firearm slides."
 
 [agent]

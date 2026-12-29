@@ -1,16 +1,16 @@
-# Forensic Breech-Face Confocal Striation Matching
+# Raw Confocal Breech-Face Striation Matching Under Partial Occlusion
 
-You are given **20 optical confocal microscopy surface-topography scans** of fired 9mm cartridge case primer breech faces from **10 consecutively manufactured Ruger pistol slides** (two independent test firings per slide):
+You are given **20 raw, unleveled 16-bit optical confocal microscopy surface-topography scans** of fired 9mm cartridge case primer breech faces from **10 consecutively manufactured Ruger pistol slides** (two independent test firings per slide):
 
-- **Reference scans (10 slides):** `/workspace/ref/R01.png` through `/workspace/ref/R10.png` (one cartridge case per slide).
-- **Query scans (10 slides):** `/workspace/query/Q01.png` through `/workspace/query/Q10.png` (a second independent test firing from each of the same 10 slides, shuffled in unknown order).
+- **Reference scans (10 slides):** `/workspace/ref/R01.png` through `/workspace/ref/R10.png` (full breech-face annulus, one cartridge case per slide).
+- **Query scans (10 slides):** `/workspace/query/Q01.png` through `/workspace/query/Q10.png` (a second independent test firing from each of the same 10 slides, shuffled in unknown order, and partially occluded to a random `210°` angular sector simulating incomplete crime-scene impressions).
 
-## Scan Encoding
+## Scan Encoding & Metrology Context
 
-- Every image is a `600x600` 8-bit grayscale PNG (`6.25 µm/pixel` lateral sampling).
-- Pixel value `0` denotes masked / invalid background pixels (outside the breech-face annulus or inside the firing-pin aperture).
-- Valid breech-face pixels (`1` through `255`) linearly encode leveled, band-pass-filtered surface height `z` over `[-6.0, +6.0] µm` (with `128` near `0 µm`).
-- Both reference and query scans have arbitrary planar rotations (`0°` to `360°`) and slight center translations (up to `±12 px`), and do not share a common orientation. Because the 10 slides were consecutively manufactured, macro-scale geometry and subclass machining marks are similar across slides; identification relies on sub-micrometer individual breech-face striations.
+- Every image is a `660x660` **16-bit grayscale PNG** (`6.25 µm/pixel` lateral sampling; read with full 16-bit precision, e.g. `np.asarray(Image.open(...))` as `uint16`/`int32`).
+- Pixel value `0` denotes masked / invalid background pixels (outside the breech-face annulus, inside the firing-pin aperture, or occluded outside the query sector).
+- Valid pixels (`1` through `65535`) linearly encode **raw unleveled** confocal surface height across each scan's `0.5–99.5` percentile range (`~110–130 µm` full span).
+- Because scans are **unleveled**, macroscopic primer-cup curvature and microscope stage tilt (`~100 µm`) are roughly `20–30x` larger than the individual breech-face machining striations (`~2–5 µm`). Both reference and query scans also have arbitrary planar rotations (`0°` to `360°`) and slight center shifts (`±12 px`), and consecutively manufactured slides share similar subclass geometry.
 
 ## Task
 
