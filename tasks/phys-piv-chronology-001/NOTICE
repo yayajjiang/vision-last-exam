@@ -1,0 +1,6 @@
+# Laminar Jet PIV Experimental Database Attribution
+
+Raw high-speed 10 kHz Particle Image Velocimetry (PIV) imagery originates from the Collaborative Framework for PIV Uncertainty Quantification Experimental Database:
+D. R. Neal, A. Sciacchitano, B. L. Smith, and F. Scarano, "Collaborative Framework For PIV Uncertainty Quantification: The Experimental Database," 17th International Symposium on Applications of Laser Techniques to Fluid Mechanics, Lisbon, Portugal, July 2014 (http://piv.de/uncertainty/), redistributed in [DingShizhe/PTV-Dataset](https://github.com/DingShizhe/PTV-Dataset) (Ding & Bu, 2022).
+
+This adaptation extracts 14 consecutive grayscale frames (frames 400-413 from `laminar_jet_with_tracer_particles_for_piv.mp4`), anchors the first two as `F00.png` and `F01.png`, randomly permutes the remaining 12 into `U01.png`..`U12.png`, and strips all container/image metadata. No endorsement by the original authors is implied.
